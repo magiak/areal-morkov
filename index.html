@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areál Mořkov | Kemp v Beskydech</title>
+    <meta name="description" content="Areál Mořkov — kemp na úbočí Huštýna v Moravskoslezských Beskydech. Chatky, stany, karavany, bazén a příroda.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent-primary: #2D6A1E;
+            --accent-glow: #3A8428;
+            --accent-secondary: #8B5E3C;
+            --accent-light: #A7C957;
+            --bg-primary: #F7F3ED;
+            --bg-card: #FFFFFF;
+            --bg-surface: #EDE8DF;
+            --bg-hero: #1B3A12;
+            --text-primary: #2C1810;
+            --text-secondary: #5C4D40;
+            --text-muted: #8B7D6F;
+            --text-light: #F7F3ED;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* === NAVIGATION === */
+        nav#navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+            transition: all 0.4s;
+            background: transparent;
+        }
+
+        nav#navbar.scrolled {
+            background: rgba(247, 243, 237, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: color 0.4s;
+        }
+
+        nav#navbar.scrolled .nav-logo {
+            color: var(--accent-primary);
+        }
+
+        .nav-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        nav#navbar.scrolled .nav-links a {
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        nav#navbar.scrolled .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        nav#navbar.scrolled .hamburger span {
+            background: var(--text-primary);
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+            background: var(--bg-hero);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('photo2.png') center/cover no-repeat;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(27, 58, 18, 0.6) 0%, rgba(27, 58, 18, 0.85) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.15rem;
+            color: rgba(247, 243, 237, 0.8);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(45, 106, 30, 0.35);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--accent-light);
+            color: var(--accent-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-light);
+            color: var(--bg-hero);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-light);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Floating leaves animation */
+        .leaves-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* === SECTIONS COMMON === */
+        section { padding: 6rem 2rem; }
+        .section-container { max-width: 1100px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-primary);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* === FADE IN === */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === ABOUT === */
+        #about { background: var(--bg-primary); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature {
+            padding: 1.8rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(45, 106, 30, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            border-color: rgba(45, 106, 30, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .feature p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* === ACCOMMODATION === */
+        #ubytovani { background: var(--bg-surface); }
+
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .accommodation-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(45, 106, 30, 0.08);
+            transition: all 0.3s;
+        }
+
+        .accommodation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .accommodation-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .accommodation-info {
+            padding: 1.8rem;
+        }
+
+        .accommodation-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+
+        .accommodation-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .accommodation-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(45, 106, 30, 0.1);
+            color: var(--accent-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* === ACTIVITIES === */
+        #aktivity { background: var(--bg-primary); }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(45, 106, 30, 0.08);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .activity-card:hover {
+            border-color: rgba(45, 106, 30, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .activity-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .activity-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* === GALLERY === */
+        #galerie { background: var(--bg-surface); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(27, 58, 18, 0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* === REVIEWS === */
+        #recenze { background: var(--bg-primary); }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            padding: 2.2rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(45, 106, 30, 0.08);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: rgba(45, 106, 30, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        .review-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-stars {
+            color: #E8A838;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .reviews-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* === HOURS === */
+        #hodiny { background: var(--bg-surface); }
+
+        .hours-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid rgba(45, 106, 30, 0.08);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .hours-row:not(:last-child) {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hours-row.today {
+            background: rgba(45, 106, 30, 0.08);
+            font-weight: 700;
+        }
+
+        .hours-row.today .hours-day::after {
+            content: '  — dnes';
+            font-size: 0.7rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hours-day {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .hours-time {
+            color: var(--text-secondary);
+        }
+
+        .hours-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* === LOCATION === */
+        #kontakt { background: var(--bg-primary); }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .contact-info {
+            padding: 1rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(45, 106, 30, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent-primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+        }
+
+        .contact-value a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-value a:hover {
+            color: var(--accent-glow);
+        }
+
+        /* === CTA === */
+        .cta-section {
+            background: var(--bg-hero);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section .section-label {
+            color: var(--accent-light);
+        }
+
+        .cta-section .section-title {
+            color: var(--text-light);
+        }
+
+        .cta-section .section-divider {
+            background: var(--accent-light);
+        }
+
+        .cta-text {
+            color: rgba(247, 243, 237, 0.7);
+            max-width: 500px;
+            margin: 1.5rem auto 2.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: #14280D;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(247, 243, 237, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 2rem;
+                gap: 1.5rem;
+                text-align: center;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active a {
+                color: var(--text-secondary) !important;
+            }
+
+            .hamburger { display: flex; }
+
+            section { padding: 4rem 1.5rem; }
+
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-title {
+                font-size: clamp(2.2rem, 8vw, 4rem);
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .accommodation-grid,
+            .activities-grid,
+            .reviews-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5C13.3 7.7 12.19 7 11.5 7a2.5 2.5 0 0 0 0 5c.81 0 1.8-.7 2.5 0"/>
+                    <path d="M12 22V10"/>
+                    <path d="M7 20.7a1 1 0 0 1-1.5-.7 7 7 0 0 1 7-7h1a7 7 0 0 1 7 7 1 1 0 0 1-1.5.7"/>
+                </svg>
+                <span>Areál Mořkov</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">O nás</a></li>
+                <li><a href="#ubytovani">Ubytování</a></li>
+                <li><a href="#aktivity">Aktivity</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#recenze">Recenze</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <canvas class="leaves-canvas" id="leavesCanvas"></canvas>
+        <div class="hero-content">
+            <p class="hero-subtitle">Kemp &amp; rekreační areál · Beskydy</p>
+            <h1 class="hero-title">Areál Mořkov</h1>
+            <p class="hero-tagline">Útulný kemp na úbočí Huštýna v srdci Moravskoslezských Beskyd. Chatky, místa pro stany i karavany a bazén obklopený přírodou.</p>
+            <div class="hero-cta">
+                <a href="tel:+420737399789" class="btn btn-primary">Zavolejte nám</a>
+                <a href="#ubytovani" class="btn btn-secondary">Ubytování</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">O nás</p>
+                <h2 class="section-title">Váš kousek přírody v Beskydech</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <p>Areál Mořkov se nachází severně od Moravskoslezských Beskyd na malebném úbočí vrchu Huštýna. Obklopený lesy a loukami nabízí ideální místo pro odpočinek od každodenního shonu.</p>
+                    <p>Nabízíme útulné chatky pro 2 až 4 osoby, prostorná místa pro stany i karavany a kompletní zázemí včetně sociálních zařízení, bazénu a dětského hřiště. Ať už hledáte rodinnou dovolenou, romantický víkend nebo základnu pro turistiku, u nás se budete cítit jako doma.</p>
+                    <p>Přijeďte si odpočinout do přírody — vzduch voní pryskyřicí, v noci svítí hvězdy a ráno vás probudí ptačí zpěv.</p>
+                </div>
+                <div class="about-features fade-in">
+                    <div class="feature">
+                        <div class="feature-icon">🏕️</div>
+                        <h3>Chatky i stany</h3>
+                        <p>Komfortní chatky nebo vlastní stan — volba je na vás</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏊</div>
+                        <h3>Bazén</h3>
+                        <p>Venkovní bazén s výhledem na beskydské kopce</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                        <h3>Pro rodiny</h3>
+                        <p>Dětské hřiště, stolní tenis a spousta aktivit</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📶</div>
+                        <h3>Wi-Fi zdarma</h3>
+                        <p>Připojení k internetu v celém areálu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCOMMODATION -->
+    <section id="ubytovani">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Ubytování</p>
+                <h2 class="section-title">Kde budete spát</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="accommodation-grid">
+                <div class="accommodation-card fade-in">
+                    <img src="photo1.png" alt="Chatky pro 4 osoby v Areálu Mořkov" loading="lazy">
+                    <div class="accommodation-info">
+                        <h3>Chatky pro 4 osoby</h3>
+                        <p>Dřevěné chatky s kompletním vybavením pro pohodlný pobyt celé rodiny. Ideální pro rodinné dovolené a delší pobyty.</p>
+                        <span class="accommodation-tag">4 osoby</span>
+                    </div>
+                </div>
+                <div class="accommodation-card fade-in">
+                    <img src="photo3.png" alt="Chatky pro 2 osoby v Areálu Mořkov" loading="lazy">
+                    <div class="accommodation-info">
+                        <h3>Chatky pro 2 osoby</h3>
+                        <p>Útulné chatky pro páry nebo menší skupiny. Perfektní volba na romantický víkend v přírodě Beskyd.</p>
+                        <span class="accommodation-tag">2 osoby</span>
+                    </div>
+                </div>
+                <div class="accommodation-card fade-in">
+                    <img src="photo4.png" alt="Místa pro stany a karavany" loading="lazy">
+                    <div class="accommodation-info">
+                        <h3>Stany a karavany</h3>
+                        <p>Prostorná místa s přístupem k elektřině a kompletnímu sociálnímu zázemí. Sprchy, WC a prádelna k dispozici.</p>
+                        <span class="accommodation-tag">Vlastní vybavení</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="aktivity">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Aktivity</p>
+                <h2 class="section-title">Co u nás zažijete</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🥾</div>
+                    <h3>Turistika</h3>
+                    <p>Desítky značených tras přímo od areálu do beskydských lesů a na vrcholy</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🏊</div>
+                    <h3>Plavání</h3>
+                    <p>Osvěžte se v našem venkovním bazénu s výhledem na hory</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🎣</div>
+                    <h3>Rybaření</h3>
+                    <p>Rybářské příležitosti v blízkém okolí areálu</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🍄</div>
+                    <h3>Sběr hub a malin</h3>
+                    <p>Okolní lesy jsou rájem pro houbaře a sběrače lesních plodů</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🏓</div>
+                    <h3>Stolní tenis</h3>
+                    <p>Stolní tenis a petanque přímo v areálu</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🏖️</div>
+                    <h3>Plážové sporty</h3>
+                    <p>Sportovní vyžití na čerstvém vzduchu pro celou rodinu</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🔥</div>
+                    <h3>Ohniště</h3>
+                    <p>Společné ohniště pro večerní posezení pod hvězdami</p>
+                </div>
+                <div class="activity-card fade-in">
+                    <div class="activity-icon">🦌</div>
+                    <h3>Pozorování přírody</h3>
+                    <p>Bohatá fauna a flóra Beskyd přímo za vaším prahem</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="galerie">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Galerie</p>
+                <h2 class="section-title">Nahlédněte do areálu</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item">
+                    <img src="photo2.png" alt="Bazén v Areálu Mořkov" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo1.png" alt="Dřevěné chatky" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo3.png" alt="Chatky v zeleni" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo4.png" alt="Areál kempu" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="recenze">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Recenze</p>
+                <h2 class="section-title">Co říkají naši hosté</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-author">
+                            <span class="review-name">Martin K.</span>
+                            <span class="review-time">Léto 2025</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">„Krásný klidný kemp v přírodě. Chatka byla čistá a útulná, bazén perfektní pro děti. Okolí je ideální na výlety — byli jsme na Huštýně i na dalších kopcích. Určitě se vrátíme!"</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">L</div>
+                        <div class="review-author">
+                            <span class="review-name">Lenka P.</span>
+                            <span class="review-time">Září 2024</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">„Jezdíme sem s karavanem každý rok. Klid, čistota, přátelský personál. Děti milují hřiště a bazén, my zase večerní posezení u ohniště. Okolní lesy jsou plné hub!"</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">P</div>
+                        <div class="review-author">
+                            <span class="review-name">Pavel S.</span>
+                            <span class="review-time">Červenec 2025</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★☆</div>
+                    <div class="review-text">„Skvělé místo pro stanování. Sociální zařízení v dobrém stavu, Wi-Fi funguje. Bazén s výhledem na kopce je nádherný. Doporučuji pro rodiny i páry, které hledají odpočinek."</div>
+                </div>
+            </div>
+            <p class="reviews-note">* Ukázkové recenze — nahraďte skutečnými ohlasy vašich hostů.</p>
+        </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="hodiny">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Sezóna</p>
+                <h2 class="section-title">Otevírací doba</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="hours-wrapper fade-in">
+                <div class="hours-row" data-day="1">
+                    <span class="hours-day">Pondělí</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="2">
+                    <span class="hours-day">Úterý</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="3">
+                    <span class="hours-day">Středa</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="4">
+                    <span class="hours-day">Čtvrtek</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="5">
+                    <span class="hours-day">Pátek</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="6">
+                    <span class="hours-day">Sobota</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="0">
+                    <span class="hours-day">Neděle</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+            </div>
+            <p class="hours-note fade-in" style="max-width: 500px; margin: 1.5rem auto 0;">Sezóna: květen – září. Otevírací doba recepce je orientační — pro přesné informace nás kontaktujte telefonicky.</p>
+        </div>
+    </section>
+
+    <!-- LOCATION & CONTACT -->
+    <section id="kontakt">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Kde nás najdete</p>
+                <h2 class="section-title">Kontakt &amp; mapa</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="location-grid">
+                <div class="map-container fade-in">
+                    <iframe src="https://maps.google.com/maps?q=49.5326717,18.0692225&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Adresa</p>
+                            <p class="contact-value">Zuberská 790<br>742 72 Mořkov</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Telefon</p>
+                            <p class="contact-value"><a href="tel:+420737399789">+420 737 399 789</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">E-mail</p>
+                            <p class="contact-value"><a href="mailto:f.stypi@seznam.cz">f.stypi@seznam.cz</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Oblast</p>
+                            <p class="contact-value">Moravskoslezské Beskydy<br>Moravskoslezský kraj</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Rezervace</p>
+                <h2 class="section-title">Přijeďte za námi</h2>
+                <div class="section-divider"></div>
+            </div>
+            <p class="cta-text fade-in">Zarezervujte si pobyt v Areálu Mořkov a užijte si klid beskydské přírody. Stačí zavolat nebo napsat — rádi vám poradíme s výběrem ubytování.</p>
+            <div class="cta-buttons fade-in">
+                <a href="tel:+420737399789" class="btn btn-primary">Zavolat: 737 399 789</a>
+                <a href="mailto:f.stypi@seznam.cz" class="btn btn-secondary">Napsat e-mail</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Areál Mořkov. Všechna práva vyhrazena.</p>
+    </footer>
+
+    <script>
+        // 1. Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // 2. Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // 3. Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 4. Highlight today's hours
+        const today = new Date().getDay();
+        const todayRow = document.querySelector(`.hours-row[data-day="${today}"]`);
+        if (todayRow) todayRow.classList.add('today');
+
+        // 5. Floating leaves animation
+        (function() {
+            const canvas = document.getElementById('leavesCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let leaves = [];
+            const LEAF_COUNT = 20;
+
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Leaf {
+                constructor() { this.reset(true); }
+                reset(initial) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : -20;
+                    this.size = 4 + Math.random() * 8;
+                    this.speedY = 0.3 + Math.random() * 0.8;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.02;
+                    this.opacity = 0.15 + Math.random() * 0.25;
+                    this.color = Math.random() > 0.5 ? '#A7C957' : '#6B8F3C';
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.y * 0.01) * 0.3;
+                    this.rotation += this.rotSpeed;
+                    if (this.y > canvas.height + 20) this.reset(false);
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size * 0.4, this.size, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < LEAF_COUNT; i++) {
+                leaves.push(new Leaf());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                leaves.forEach(l => { l.update(); l.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+
+</body>
+</html>
